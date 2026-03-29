@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>更详细的潮汐原理 - 魔法引力</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap');
+
+        body {
+            font-family: 'ZCOOL+KuaiLe', cursive, sans-serif;
+            background-color: #e0f2fe;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .main-stage {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            background: #0f172a;
+            border-radius: 40px;
+            border: 10px solid #ffffff;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        /* 动画控制 */
+        .system-rotate {
+            animation: full-rotate 30s infinite linear;
+            transform-origin: 450px 250px;
+        }
+
+        @keyframes full-rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* 地球自转动画 */
+        .earth-spin {
+            animation: spin 12s infinite linear;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* 引导波纹动画 */
+        .gravity-wave {
+            stroke-dasharray: 10, 10;
+            animation: wave-move 2s infinite linear;
+        }
+
+        @keyframes wave-move {
+            from { stroke-dashoffset: 20; }
+            to { stroke-dashoffset: 0; }
+        }
+
+        .label-text {
+            font-size: 16px;
+            font-weight: bold;
+            fill: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .info-card {
+            margin-top: 20px;
+            background: white;
+            padding: 25px;
+            border-radius: 30px;
+            max-width: 700px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .pulse-light {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-stage">
+        <svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg">
+            <!-- 星空背景 -->
+            <rect width="900" height="500" fill="#0f172a" />
+            <g opacity="0.4">
+                <circle cx="100" cy="100" r="1" fill="white" />
+                <circle cx="250" cy="50" r="1.5" fill="white" />
+                <circle cx="700" cy="120" r="1" fill="white" />
+                <circle cx="850" cy="400" r="2" fill="white" />
+                <circle cx="400" cy="450" r="1" fill="white" />
+            </g>
+
+            <!-- 中心提示 -->
+            <text x="450" y="50" text-anchor="middle" fill="#38bdf8" font-size="24">小月亮的“引力拉面”表演</text>
+
+            <!-- 旋转系统：月球和潮汐椭圆是一体旋转的 -->
+            <g class="system-rotate">
+                <!-- 1. 魔法引力线 (可视化引力) -->
+                <path d="M450,250 L650,250" stroke="#fde047" stroke-width="4" stroke-dasharray="8,8" class="gravity-wave" />
+                <path d="M450,250 L250,250" stroke="#fde047" stroke-width="2" opacity="0.3" stroke-dasharray="5,5" />
+
+                <!-- 2. 变形的海水 (椭圆形) -->
+                <!-- rx控制长轴，始终指向月球 -->
+                <ellipse cx="450" cy="250" rx="125" ry="85" fill="#0ea5e9" opacity="0.6">
+                    <animate attributeName="rx" values="120;130;120" dur="3s" repeatCount="indefinite" />
+                </ellipse>
+
+                <!-- 3. 动态状态标注 -->
+                <g transform="translate(585, 250)">
+                    <rect x="-35" y="-15" width="70" height="30" rx="15" fill="#f43f5e" />
+                    <text text-anchor="middle" y="5" class="label-text">涨潮</text>
+                </g>
+                <g transform="translate(315, 250)">
+                    <rect x="-35" y="-15" width="70" height="30" rx="15" fill="#f43f5e" opacity="0.6" />
+                    <text text-anchor="middle" y="5" class="label-text">涨潮</text>
+                </g>
+                <g transform="translate(450, 155)">
+                    <rect x="-35" y="-15" width="70" height="30" rx="15" fill="#0284c7" />
+                    <text text-anchor="middle" y="5" class="label-text">落潮</text>
+                </g>
+                <g transform="translate(450, 345)">
+                    <rect x="-35" y="-15" width="70" height="30" rx="15" fill="#0284c7" />
+                    <text text-anchor="middle" y="5" class="label-text">落潮</text>
+                </g>
+
+                <!-- 4. 月球 -->
+                <g transform="translate(700, 250)">
+                    <circle r="35" fill="#fde047" />
+                    <circle cx="-10" cy="-10" r="6" fill="#facc15" />
+                    <circle cx="15" cy="5" r="4" fill="#facc15" />
+                    <!-- 月亮的小表情 -->
+                    <circle cx="-8" cy="-2" r="3" fill="#854d0e" />
+                    <circle cx="12" cy="-2" r="3" fill="#854d0e" />
+                    <path d="M-5,12 Q2,18 9,12" stroke="#854d0e" stroke-width="2" fill="none" />
+                    <text y="55" text-anchor="middle" fill="#fde047" font-size="18">月亮：用力吸！</text>
+                </g>
+            </g>
+
+            <!-- 5. 稳定的地球 (放在最上层，不随月亮转动) -->
+            <g transform="translate(450, 250)">
+                <!-- 增加自转的地球组 -->
+                <g class="earth-spin">
+                    <!-- 核心陆地 -->
+                    <circle r="75" fill="#0284c7" /> <!-- 地球本体 -->
+                    
+                    <!-- 简化的陆地图案 -->
+                    <path d="M-30,-20 Q-50,10 -20,40 T30,20 T10,-30 Z" fill="#22c55e" />
+                    <!-- 亚洲版块示意 -->
+                    <path d="M10,-60 Q40,-40 60,-10 T40,40 T0,-10 Z" fill="#22c55e" />
+                    
+                    <!-- 害羞的地球表情 -->
+                    <circle cx="-20" cy="-10" r="5" fill="white" />
+                    <circle cx="20" cy="-10" r="5" fill="white" />
+                    <path d="M-10,15 Q0,25 10,15" stroke="white" stroke-width="4" fill="none" stroke-linecap="round" />
+                    <text y="5" text-anchor="middle" fill="white" font-size="16" opacity="0.8">地球</text>
+
+                    <!-- 北京地标 (定位针) -->
+                    <g transform="translate(35, -55)">
+                        <!-- 小红定位针 -->
+                        <path d="M0,0 L-5,-15 L5,-15 Z" fill="#ef4444" />
+                        <circle cx="0" cy="-18" r="6" fill="#ef4444" />
+                        <circle cx="0" cy="-18" r="3" fill="white" />
+                        <!-- 文字背景框 -->
+                        <rect x="-22" y="-45" width="44" height="22" rx="6" fill="rgba(0,0,0,0.6)" />
+                        <text y="-29" text-anchor="middle" fill="#fde047" font-size="14" font-weight="bold">北京</text>
+                    </g>
+                </g>
+            </g>
+            
+            <!-- 引导说明文字 (不旋转) -->
+            <g transform="translate(50, 420)">
+                <rect width="800" height="60" rx="30" fill="rgba(255,255,255,0.1)" />
+                <text x="400" y="38" text-anchor="middle" fill="#fde047" font-size="18">
+                    观察提示：红色的“涨潮”方块永远跟着月亮走！
+                </text>
+            </g>
+        </svg>
+    </div>
+
+    <div class="info-card">
+        <h2 class="text-2xl font-bold text-sky-600 mb-2">💡 划重点：一天两次的潮起潮落</h2>
+        <div class="space-y-4 text-gray-700 text-lg">
+            <p>1. <strong>地球在转圈圈</strong>：你看！地球像个陀螺一样在不停地转（自转）。我们在地球上的家（比如带有小红针的<strong>北京</strong>），也会跟着一起转圈。</p>
+            <p>2. <strong>路过“胖海水”</strong>：月亮用魔法引力把海水拉成了椭圆形。当北京转进<strong>红色标签的区域</strong>时，这里的海水特别深，这就是<strong>涨潮</strong>啦！</p>
+            <p>3. <strong>路过“瘦海水”</strong>：接着地球继续转，北京转到了<strong>蓝色标签的区域</strong>。这里的海水被拉到两头去了，变浅了，这就是<strong>落潮</strong>！</p>
+            <p>4. <strong>一天转一圈</strong>：地球自转一圈就是我们经历的一天（24小时）。你可以盯着“北京”的小红针看，它转一圈，会正好经过<strong>两次红色涨潮</strong>和<strong>两次蓝色落潮</strong>！</p>
+        </div>
+    </div>
+
+</body>
+</html>
